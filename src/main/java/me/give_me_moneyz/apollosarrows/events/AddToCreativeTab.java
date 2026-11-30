@@ -13,12 +13,6 @@ public class AddToCreativeTab {
     public static void addToCreative(BuildCreativeModeTabContentsEvent event) {
         if(event.getTab() == CreativeTabRegistry.ARROWS_TAB.get()) {
             event.accept(ModItems.EXPLOSIVE_ARROW);
-            event.accept(ModItems.MAGNETIC_ARROW);
-            event.accept(ModItems.ENDER_ARROW);
-            event.accept(ModItems.AIRSTRIKE_ARROW);
-            event.accept(ModItems.TRANSMUTATION_ARROW);
-            event.accept(ModItems.MITOSIS_ARROW);
-            event.accept(ModItems.INCENDIARY_ARROW);
         }
     }
 }
