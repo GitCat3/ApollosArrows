@@ -15,7 +15,9 @@ public class ExplosiveArrowItem extends ArrowItem {
 
     @Override
     public AbstractArrow createArrow(Level world, ItemStack ammoStack, LivingEntity shooter) {
-        int tag = ammoStack.getOrCreateTag().getInt("arrowType");
-        return new ExplosiveArrowEntity(ModEntityType.EXPLOSIVE_ARROW.get(), shooter, world, tag);
+        int feather = ammoStack.getOrCreateTag().getInt("feather");
+        int shaft = ammoStack.getOrCreateTag().getInt("shaft");
+        int head = ammoStack.getOrCreateTag().getInt("head");
+        return new ExplosiveArrowEntity(ModEntityType.EXPLOSIVE_ARROW.get(), shooter, world, feather, shaft, head);
     }
 }

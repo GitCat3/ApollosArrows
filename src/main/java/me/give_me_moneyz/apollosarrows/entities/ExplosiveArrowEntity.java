@@ -2,6 +2,7 @@ package me.give_me_moneyz.apollosarrows.entities;
 
 import me.give_me_moneyz.apollosarrows.ApollosArrows;
 import me.give_me_moneyz.apollosarrows.registry.ModItems;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.world.entity.EntityType;
@@ -13,7 +14,9 @@ import net.minecraftforge.network.NetworkHooks;
 
 public class ExplosiveArrowEntity extends AbstractArrow {
 
-    int arrowType;
+    int feather;
+    int shaft;
+    int head;
 
     public ExplosiveArrowEntity(EntityType<ExplosiveArrowEntity> entityType, Level world) {
         super(entityType, world);
@@ -23,14 +26,20 @@ public class ExplosiveArrowEntity extends AbstractArrow {
         super(entityType, x, y, z, world);
     }
 
-    public ExplosiveArrowEntity(EntityType<ExplosiveArrowEntity> entityType, LivingEntity shooter, Level world, int arrowType) {
+    public ExplosiveArrowEntity(EntityType<ExplosiveArrowEntity> entityType, LivingEntity shooter, Level world, int feather, int shaft, int head) {
         super(entityType, shooter, world);
-        this.arrowType = arrowType;
+        this.feather = feather;
+        this.shaft = shaft;
+        this.head = head;
     }
 
     @Override
     protected ItemStack getPickupItem() {
-        return new ItemStack(ModItems.EXPLOSIVE_ARROW.get());
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("feather", this.feather);
+        tag.putInt("shaft", this.shaft);
+        tag.putInt("head", this.head);
+        return new ItemStack(ModItems.EXPLOSIVE_ARROW.get(), 1, tag);
     }
 
     @Override
@@ -41,7 +50,7 @@ public class ExplosiveArrowEntity extends AbstractArrow {
     @Override
     protected void tickDespawn() {
         if (this.inGroundTime > 60) {
-            this.level().explode(this, this.getX(), this.getY(), this.getZ(), (float) this.arrowType, false,
+            this.level().explode(this, this.getX(), this.getY(), this.getZ(), 5.0f, false,
                     Level.ExplosionInteraction.MOB);
             this.discard();
         }
