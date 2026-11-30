@@ -1,6 +1,5 @@
 package me.give_me_moneyz.apollosarrows.entities;
 
-import me.give_me_moneyz.apollosarrows.ApollosArrows;
 import me.give_me_moneyz.apollosarrows.registry.ModItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -10,6 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 
 public class ExplosiveArrowEntity extends AbstractArrow {
@@ -39,7 +39,9 @@ public class ExplosiveArrowEntity extends AbstractArrow {
         tag.putInt("feather", this.feather);
         tag.putInt("shaft", this.shaft);
         tag.putInt("head", this.head);
-        return new ItemStack(ModItems.EXPLOSIVE_ARROW.get(), 1, tag);
+        ItemStack stack = new ItemStack(ModItems.EXPLOSIVE_ARROW.get());
+        stack.setTag(tag);
+        return stack;
     }
 
     @Override
@@ -47,12 +49,24 @@ public class ExplosiveArrowEntity extends AbstractArrow {
         return NetworkHooks.getEntitySpawningPacket(this);
     }
 
+    /*
     @Override
     protected void tickDespawn() {
         if (this.inGroundTime > 60) {
             this.level().explode(this, this.getX(), this.getY(), this.getZ(), 5.0f, false,
                     Level.ExplosionInteraction.MOB);
             this.discard();
+        }
+    }
+     */
+
+    @Override
+    public void setDeltaMovement(Vec3 pDeltaMovement) {
+        if (this.feather == 1) {
+            super.setDeltaMovement(pDeltaMovement.scale(1.1));
+        }
+        else {
+            super.setDeltaMovement(pDeltaMovement);
         }
     }
 }
