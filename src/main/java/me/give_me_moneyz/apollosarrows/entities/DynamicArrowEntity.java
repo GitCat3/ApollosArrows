@@ -36,9 +36,9 @@ public class DynamicArrowEntity extends AbstractArrow {
     @Override
     protected ItemStack getPickupItem() {
         CompoundTag tag = new CompoundTag();
-        tag.putInt("feather", this.fletching);
+        tag.putInt("fletching", this.fletching);
         tag.putInt("shaft", this.shaft);
-        tag.putInt("head", this.point);
+        tag.putInt("point", this.point);
         ItemStack stack = new ItemStack(ModItems.DYNAMIC_ARROW.get());
         stack.setTag(tag);
         return stack;
