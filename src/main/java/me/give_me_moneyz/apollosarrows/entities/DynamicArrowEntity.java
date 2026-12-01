@@ -12,34 +12,34 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 
-public class ExplosiveArrowEntity extends AbstractArrow {
+public class DynamicArrowEntity extends AbstractArrow {
 
-    int feather;
+    int fletching;
     int shaft;
-    int head;
+    int point;
 
-    public ExplosiveArrowEntity(EntityType<ExplosiveArrowEntity> entityType, Level world) {
+    public DynamicArrowEntity(EntityType<DynamicArrowEntity> entityType, Level world) {
         super(entityType, world);
     }
 
-    public ExplosiveArrowEntity(EntityType<ExplosiveArrowEntity> entityType, double x, double y, double z, Level world) {
+    public DynamicArrowEntity(EntityType<DynamicArrowEntity> entityType, double x, double y, double z, Level world) {
         super(entityType, x, y, z, world);
     }
 
-    public ExplosiveArrowEntity(EntityType<ExplosiveArrowEntity> entityType, LivingEntity shooter, Level world, int feather, int shaft, int head) {
+    public DynamicArrowEntity(EntityType<DynamicArrowEntity> entityType, LivingEntity shooter, Level world, int fletching, int shaft, int point) {
         super(entityType, shooter, world);
-        this.feather = feather;
+        this.fletching = fletching;
         this.shaft = shaft;
-        this.head = head;
+        this.point = point;
     }
 
     @Override
     protected ItemStack getPickupItem() {
         CompoundTag tag = new CompoundTag();
-        tag.putInt("feather", this.feather);
+        tag.putInt("feather", this.fletching);
         tag.putInt("shaft", this.shaft);
-        tag.putInt("head", this.head);
-        ItemStack stack = new ItemStack(ModItems.EXPLOSIVE_ARROW.get());
+        tag.putInt("head", this.point);
+        ItemStack stack = new ItemStack(ModItems.DYNAMIC_ARROW.get());
         stack.setTag(tag);
         return stack;
     }
@@ -62,7 +62,7 @@ public class ExplosiveArrowEntity extends AbstractArrow {
 
     @Override
     public void setDeltaMovement(Vec3 pDeltaMovement) {
-        if (this.feather == 1) {
+        if (this.fletching == 1) {
             super.setDeltaMovement(pDeltaMovement.scale(1.1));
         }
         else {

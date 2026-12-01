@@ -13,6 +13,6 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 public class ClientSetup {
     @SubscribeEvent
     public static void doSetup(FMLClientSetupEvent event) {
-        EntityRenderers.register(ModEntityType.EXPLOSIVE_ARROW.get(), ExplosiveArrowRenderer::new);
+        EntityRenderers.register(ModEntityType.DYNAMIC_ARROW.get(), DynamicArrowRenderer::new);
     }
 }

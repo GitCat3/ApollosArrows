@@ -10,6 +10,6 @@ import net.minecraftforge.registries.RegistryObject;
 public class ModItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS,
             ApollosArrows.MODID);
-    public static final RegistryObject<Item> EXPLOSIVE_ARROW = ITEMS.register("explosive_arrow",
-            () -> new ExplosiveArrowItem(new Item.Properties()));
+    public static final RegistryObject<Item> DYNAMIC_ARROW = ITEMS.register("dynamic_arrow",
+            () -> new DynamicArrowItem(new Item.Properties()));
 }

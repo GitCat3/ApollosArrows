@@ -12,9 +12,9 @@ public class ModEntityType {
     public static DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES,
             ApollosArrows.MODID);
 
-    public static final RegistryObject<EntityType<ExplosiveArrowEntity>> EXPLOSIVE_ARROW = ENTITY_TYPES.register(
-            "torch_arrow",
-            () -> EntityType.Builder.of((EntityType.EntityFactory<ExplosiveArrowEntity>) ExplosiveArrowEntity::new,
+    public static final RegistryObject<EntityType<DynamicArrowEntity>> DYNAMIC_ARROW = ENTITY_TYPES.register(
+            "dyn_arrow",
+            () -> EntityType.Builder.of((EntityType.EntityFactory<DynamicArrowEntity>) DynamicArrowEntity::new,
                             MobCategory.MISC)
-                    .sized(0.5F, 0.5F).build("torch_arrow"));
+                    .sized(0.5F, 0.5F).build("dyn_arrow"));
 }
