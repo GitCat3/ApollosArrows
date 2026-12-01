@@ -1,7 +1,7 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "apollosarrows:item/dynamic_arrow"
+        "layer0": "minecraft:item/arrow"
     },
     "overrides": [
         {
@@ -9,6 +9,12 @@
                 "apollosarrows:arrow_type": 1.0
             },
             "model": "apollosarrows:item/dynamic_example"
+        },
+        {
+            "predicate": {
+                "apollosarrows:arrow_type": 2.0
+            },
+            "model": "minecraft:item/arrow"
         }
     ]
 }

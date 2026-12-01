@@ -19,7 +19,12 @@ public class ClientSetup {
         EntityRenderers.register(ModEntityType.DYNAMIC_ARROW.get(), DynamicArrowRenderer::new);
         event.enqueueWork(() -> {
             ItemProperties.register(ModItems.DYNAMIC_ARROW.get(), new ResourceLocation(ApollosArrows.MODID, "arrow_type"), (pStack, pLevel, pEntity, pSeed) -> {
-                return (float) pStack.getOrCreateTag().getInt("fletching");
+                int fletching = pStack.getOrCreateTag().getInt("fletching");
+                int shaft = pStack.getOrCreateTag().getInt("shaft");
+                int point = pStack.getOrCreateTag().getInt("point");
+                int cantor1 = (int) (0.5*(fletching+shaft)*(fletching+shaft+1)+shaft);
+                int cantor2 = (int) (0.5*(point+cantor1)*(point+cantor1+1)+cantor1);
+                return (float) cantor2;
             });
         });
     }
