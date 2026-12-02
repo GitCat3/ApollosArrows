@@ -1,6 +1,6 @@
-
 package me.give_me_moneyz.apollosarrows.client.model;
 
+import com.mojang.blaze3d.platform.NativeImage;
 import me.give_me_moneyz.apollosarrows.ApollosArrows;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -9,103 +9,209 @@ import net.minecraft.client.renderer.block.model.BlockFaceUV;
 import net.minecraft.client.renderer.block.model.FaceBakery;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
+import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.BlockModelRotation;
+import net.minecraft.client.resources.model.SimpleBakedModel;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
-import net.minecraft.core.Direction;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.block.state.BlockState;
+import org.joml.Vector3f;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
-/**
- * Finalised chessboard model.
- *
- * Contains:
- * 1) The parent model (the chessboard itself).
- * 2) The number of chess pieces to render.
- *
- * Chess piece geometry is generated once and cached.
- */
 public class DynamicArrowFinalizedModel implements BakedModel {
-
-    private static final int PIECES_PER_ROW = 8;
-    private static final int NUMBER_OF_ROWS = 8;
-    private static final int MAX_NUMBER_OF_PIECES = 64;
-
-    private static final float ITEM_THICKNESS = 1.0F / 16.0F;
-    private static final float ITEM_Z_CENTRE = 0.5F;
-    private static final float PIECE_SIZE_FRACTION = 0.75F;
-    private static final float OVERLAP = 0.001F;
 
     private static final FaceBakery FACE_BAKERY = new FaceBakery();
 
-    private static final ResourceLocation PIECE_TEXTURE =
-            new ResourceLocation("minecraft", "block/diamond_block");
+    private static final float LAYER_THICKNESS = 1.0F;
+    private static final float CENTER_Z        = 8.0F;
+
+    private static final float Z_MIN = CENTER_Z - LAYER_THICKNESS * 0.5F;
+    private static final float Z_MAX = CENTER_Z + LAYER_THICKNESS * 0.5F;
 
     private static final ResourceLocation MODEL_LOCATION =
-            new ResourceLocation(ApollosArrows.MODID, "item/chessboard");
+            new ResourceLocation(ApollosArrows.MODID, "item/dynamic_arrow");
 
     private final BakedModel parentModel;
-    private final List<BakedQuad> chessPieceQuads;
+    private final BakedModel delegate;
 
     public DynamicArrowFinalizedModel(
             BakedModel parentModel,
-            int numberOfChessPieces) {
+            int fletching,
+            int shaft,
+            int point) {
 
         this.parentModel = parentModel;
-        this.chessPieceQuads = getChessPiecesQuads(numberOfChessPieces);
+        this.delegate = bakeArrowModel(fletching, shaft, point);
     }
 
-    /**
-     * Returns the quads used to render the chessboard.
-     * Chess pieces are only added when side == null.
-     */
     @Override
     public List<BakedQuad> getQuads(
             @Nullable BlockState state,
             @Nullable Direction side,
             RandomSource random) {
 
-        List<BakedQuad> quads = new ArrayList<>(
-                parentModel.getQuads(state, side, random));
+        return delegate.getQuads(state, side, random);
+    }
 
-        if (side == null) {
-            quads.addAll(chessPieceQuads);
+    private BakedModel bakeArrowModel(
+            int fletching,
+            int shaft,
+            int point) {
+
+        TextureAtlas atlas = Minecraft.getInstance()
+                .getModelManager()
+                .getAtlas(InventoryMenu.BLOCK_ATLAS);
+
+        TextureAtlasSprite fletchingSprite = atlas.getSprite(getTexture("fletching", fletching));
+        TextureAtlasSprite shaftSprite     = atlas.getSprite(getTexture("shaft", shaft));
+        TextureAtlasSprite pointSprite     = atlas.getSprite(getTexture("point", point));
+
+        SimpleBakedModel.Builder builder = new SimpleBakedModel.Builder(
+                false,
+                false,
+                true,
+                parentModel.getTransforms(),
+                ItemOverrides.EMPTY
+        );
+
+        builder.particle(fletchingSprite);
+
+        addLayer(builder, fletchingSprite, Z_MIN, Z_MAX);
+        addLayer(builder, shaftSprite,     Z_MIN, Z_MAX);
+        addLayer(builder, pointSprite,     Z_MIN, Z_MAX);
+
+        return builder.build();
+    }
+
+    private void addLayer(
+            SimpleBakedModel.Builder builder,
+            TextureAtlasSprite sprite,
+            float zMin,
+            float zMax) {
+
+        addQuad(builder, sprite,
+                0, 0, zMin, 16, 16, zMax,
+                Direction.SOUTH,
+                0, 0, 16, 16);
+
+        addQuad(builder, sprite,
+                0, 0, zMin, 16, 16, zMax,
+                Direction.NORTH,
+                16, 0, 0, 16);
+
+        SpriteContents contents = sprite.contents();
+        NativeImage image = contents.getOriginalImage();
+        if (image == null) {
+            return;
         }
 
-        return quads;
+        int width  = image.getWidth();
+        int height = image.getHeight();
+
+        for (int py = 0; py < height; py++) {
+            for (int px = 0; px < width; px++) {
+                if (!isOpaque(image, px, py)) {
+                    continue;
+                }
+
+                float xMin = (px * 16.0F) / width;
+                float xMax = ((px + 1) * 16.0F) / width;
+                float yMin = 16.0F - ((py + 1) * 16.0F) / height;
+                float yMax = 16.0F - (py * 16.0F) / height;
+
+                float uMin = (px * 16.0F) / width;
+                float uMax = ((px + 1) * 16.0F) / width;
+                float vMin = (py * 16.0F) / height;
+                float vMax = ((py + 1) * 16.0F) / height;
+
+                boolean clearAbove = py == 0            || !isOpaque(image, px, py - 1);
+                boolean clearBelow = py == height - 1   || !isOpaque(image, px, py + 1);
+                boolean clearLeft  = px == 0            || !isOpaque(image, px - 1, py);
+                boolean clearRight = px == width - 1    || !isOpaque(image, px + 1, py);
+
+                if (clearAbove) {
+                    addQuad(builder, sprite,
+                            xMin, yMax, zMin, xMax, yMax, zMax,
+                            Direction.UP,
+                            uMin, vMin, uMax, vMax);
+                }
+                if (clearBelow) {
+                    addQuad(builder, sprite,
+                            xMin, yMin, zMin, xMax, yMin, zMax,
+                            Direction.DOWN,
+                            uMin, vMin, uMax, vMax);
+                }
+                if (clearLeft) {
+                    addQuad(builder, sprite,
+                            xMin, yMin, zMin, xMin, yMax, zMax,
+                            Direction.WEST,
+                            uMin, vMin, uMax, vMax);
+                }
+                if (clearRight) {
+                    addQuad(builder, sprite,
+                            xMax, yMin, zMin, xMax, yMax, zMax,
+                            Direction.EAST,
+                            uMin, vMin, uMax, vMax);
+                }
+            }
+        }
+    }
+
+    private static boolean isOpaque(NativeImage image, int x, int y) {
+        return ((image.getPixelRGBA(x, y) >>> 24) & 0xFF) != 0;
+    }
+
+    private void addQuad(
+            SimpleBakedModel.Builder builder,
+            TextureAtlasSprite sprite,
+            float x0, float y0, float z0,
+            float x1, float y1, float z1,
+            Direction face,
+            float u1, float v1, float u2, float v2) {
+
+        Vector3f from = new Vector3f(x0, y0, z0);
+        Vector3f to   = new Vector3f(x1, y1, z1);
+
+        BlockFaceUV uv = new BlockFaceUV(new float[]{u1, v1, u2, v2}, 0);
+        BlockElementFace elementFace = new BlockElementFace(
+                null, BlockElementFace.NO_TINT, "#texture", uv);
+
+        BakedQuad quad = FACE_BAKERY.bakeQuad(
+                from, to, elementFace, sprite, face,
+                BlockModelRotation.X0_Y0, null, false, MODEL_LOCATION);
+
+        builder.addCulledFace(face, quad);
+    }
+
+    private ResourceLocation getTexture(String type, int id) {
+        return new ResourceLocation(
+                ApollosArrows.MODID,
+                "item/" + type + "/" + id
+        );
     }
 
     @Override
-    public boolean useAmbientOcclusion() {
-        return parentModel.useAmbientOcclusion();
-    }
+    public boolean useAmbientOcclusion() { return false; }
 
     @Override
-    public boolean isGui3d() {
-        return parentModel.isGui3d();
-    }
+    public boolean isGui3d() { return true; }
 
     @Override
-    public boolean usesBlockLight() {
-        return parentModel.usesBlockLight();
-    }
+    public boolean usesBlockLight() { return false; }
 
     @Override
-    public boolean isCustomRenderer() {
-        return parentModel.isCustomRenderer();
-    }
+    public boolean isCustomRenderer() { return false; }
 
     @Override
     public TextureAtlasSprite getParticleIcon() {
-        return parentModel.getParticleIcon();
+        return delegate.getParticleIcon();
     }
 
     @Override
@@ -116,128 +222,5 @@ public class DynamicArrowFinalizedModel implements BakedModel {
     @Override
     public ItemOverrides getOverrides() {
         return ItemOverrides.EMPTY;
-    }
-
-    /**
-     * Generates the chess piece quads.
-     *
-     * Each piece consists of two quads:
-     * one on the south face and one on the north face.
-     */
-    private List<BakedQuad> getChessPiecesQuads(int numberOfPieces) {
-
-        if (numberOfPieces < 1 ||
-                numberOfPieces > MAX_NUMBER_OF_PIECES) {
-            return Collections.emptyList();
-        }
-
-        TextureAtlas atlas = Minecraft.getInstance()
-                .getModelManager()
-                .getAtlas(InventoryMenu.BLOCK_ATLAS);
-
-        TextureAtlasSprite texture = atlas.getSprite(PIECE_TEXTURE);
-
-        float pieceWidth =
-                PIECE_SIZE_FRACTION / PIECES_PER_ROW;
-
-        float pieceHeight =
-                PIECE_SIZE_FRACTION / NUMBER_OF_ROWS;
-
-        // Preserve the thickness of a generated item model.
-        float zMin = ITEM_Z_CENTRE - ITEM_THICKNESS / 2.0F - OVERLAP;
-        float zMax = ITEM_Z_CENTRE + ITEM_THICKNESS / 2.0F + OVERLAP;
-
-        List<BakedQuad> quads =
-                new ArrayList<>(numberOfPieces * 2);
-
-        for (int i = 0; i < numberOfPieces; ++i) {
-
-            int row = i / PIECES_PER_ROW;
-            int col = i % PIECES_PER_ROW;
-
-            float centreX = (col + 0.5F) / PIECES_PER_ROW;
-            float centreY = (row + 0.5F) / NUMBER_OF_ROWS;
-
-            float xMin = centreX - pieceWidth / 2.0F;
-            float xMax = centreX + pieceWidth / 2.0F;
-
-            float yMin = centreY - pieceHeight / 2.0F;
-            float yMax = centreY + pieceHeight / 2.0F;
-
-            Direction[] faces = {
-                    Direction.SOUTH,
-                    Direction.NORTH,
-                    Direction.EAST,
-                    Direction.WEST,
-                    Direction.UP,
-                    Direction.DOWN
-            };
-
-            for (Direction face : faces) {
-                quads.add(createBakedQuadForFace(
-                        xMin, yMin, zMin,
-                        xMax, yMax, zMax,
-                        texture,
-                        face
-                ));
-            }
-        }
-
-        return quads;
-    }
-
-    /**
-     * Creates a baked quad using Minecraft's FaceBakery.
-     *
-     * Coordinates supplied to FaceBakery are in the range 0-16.
-     * Our positions are in the range 0-1, so they are multiplied by 16.
-     */
-    private BakedQuad createBakedQuadForFace(
-            float xMin,
-            float yMin,
-            float zMin,
-            float xMax,
-            float yMax,
-            float zMax,
-            TextureAtlasSprite texture,
-            Direction face) {
-
-        // Convert normalized coordinates into model coordinates.
-        org.joml.Vector3f from = new org.joml.Vector3f(
-                xMin * 16.0F,
-                yMin * 16.0F,
-                zMin * 16.0F
-        );
-
-        org.joml.Vector3f to = new org.joml.Vector3f(
-                xMax * 16.0F,
-                yMax * 16.0F,
-                zMax * 16.0F
-        );
-
-        // Use the entire texture.
-        BlockFaceUV uv = new BlockFaceUV(
-                new float[]{0, 0, 16, 16},
-                0
-        );
-
-        BlockElementFace elementFace = new BlockElementFace(
-                null,
-                BlockElementFace.NO_TINT,
-                "#texture",
-                uv
-        );
-
-        return FACE_BAKERY.bakeQuad(
-                from,
-                to,
-                elementFace,
-                texture,
-                face,
-                BlockModelRotation.X0_Y0,
-                null,
-                true,
-                MODEL_LOCATION
-        );
     }
 }
