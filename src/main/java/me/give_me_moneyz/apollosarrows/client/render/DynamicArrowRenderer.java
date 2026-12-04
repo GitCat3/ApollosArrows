@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 
 public class DynamicArrowRenderer extends ArrowRenderer<DynamicArrowEntity> {
-    public static final ResourceLocation TEXTURE = new ResourceLocation(ApollosArrows.MODID,
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ApollosArrows.MODID,
             "textures/entity/dynamic_arrow.png");
 
     public DynamicArrowRenderer(EntityRendererProvider.Context manager) {

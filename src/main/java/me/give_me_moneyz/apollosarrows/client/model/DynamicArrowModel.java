@@ -20,7 +20,7 @@ import java.util.List;
 public class DynamicArrowModel implements BakedModel {
 
     public static final ModelResourceLocation modelResourceLocation
-            = new ModelResourceLocation(new ResourceLocation(ApollosArrows.MODID, "dynamic_arrow"), "inventory");
+            = new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(ApollosArrows.MODID, "dynamic_arrow"), "inventory");
 
     public DynamicArrowModel(BakedModel i_baseDynamicArrowModel)
     {

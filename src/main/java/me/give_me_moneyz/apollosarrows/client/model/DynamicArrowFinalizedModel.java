@@ -36,7 +36,7 @@ public class DynamicArrowFinalizedModel implements BakedModel {
     private static final float Z_MAX = CENTER_Z + LAYER_THICKNESS * 0.5F;
 
     private static final ResourceLocation MODEL_LOCATION =
-            new ResourceLocation(ApollosArrows.MODID, "item/dynamic_arrow");
+            ResourceLocation.fromNamespaceAndPath(ApollosArrows.MODID, "item/dynamic_arrow");
 
     private final BakedModel parentModel;
     private final BakedModel delegate;
@@ -192,11 +192,19 @@ public class DynamicArrowFinalizedModel implements BakedModel {
 
     private ResourceLocation getTexture(String type, String id) {
 
-        var idModId = id.split(":")[0];
+        if (id.isBlank()) {
+            return ResourceLocation.fromNamespaceAndPath(
+                    ApollosArrows.MODID,
+                    "item/" + type + "/basic"
+            );
+        }
 
-        return new ResourceLocation(
+        var idModId = id.split(":")[0];
+        var idName = id.split(":")[1];
+
+        return ResourceLocation.fromNamespaceAndPath(
                 idModId,
-                "item/" + type + "/" + id
+                "item/" + type + "/" + idName
         );
     }
 

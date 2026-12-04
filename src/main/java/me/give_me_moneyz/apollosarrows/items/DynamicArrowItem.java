@@ -1,14 +1,11 @@
 package me.give_me_moneyz.apollosarrows.items;
 
-import me.give_me_moneyz.apollosarrows.ApollosArrows;
 import me.give_me_moneyz.apollosarrows.entities.DynamicArrowEntity;
 import me.give_me_moneyz.apollosarrows.registry.ModEntityType;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
 public class DynamicArrowItem extends ArrowItem {

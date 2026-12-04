@@ -18,8 +18,8 @@ public class ApollosArrows {
     // Directly reference a slf4j logger
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public ApollosArrows() {
-        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+    public ApollosArrows(FMLJavaModLoadingContext ctx) {
+        IEventBus modEventBus = ctx.getModEventBus();
 
         ModItems.ITEMS.register(modEventBus);
         ModEntityType.ENTITY_TYPES.register(modEventBus);
