@@ -14,9 +14,9 @@ import net.minecraftforge.network.NetworkHooks;
 
 public class DynamicArrowEntity extends AbstractArrow {
 
-    int fletching;
-    int shaft;
-    int point;
+    String fletching;
+    String shaft;
+    String point;
 
     public DynamicArrowEntity(EntityType<DynamicArrowEntity> entityType, Level world) {
         super(entityType, world);
@@ -26,7 +26,7 @@ public class DynamicArrowEntity extends AbstractArrow {
         super(entityType, x, y, z, world);
     }
 
-    public DynamicArrowEntity(EntityType<DynamicArrowEntity> entityType, LivingEntity shooter, Level world, int fletching, int shaft, int point) {
+    public DynamicArrowEntity(EntityType<DynamicArrowEntity> entityType, LivingEntity shooter, Level world, String fletching, String shaft, String point) {
         super(entityType, shooter, world);
         this.fletching = fletching;
         this.shaft = shaft;
@@ -36,9 +36,9 @@ public class DynamicArrowEntity extends AbstractArrow {
     @Override
     protected ItemStack getPickupItem() {
         CompoundTag tag = new CompoundTag();
-        tag.putInt("fletching", this.fletching);
-        tag.putInt("shaft", this.shaft);
-        tag.putInt("point", this.point);
+        tag.putString("fletching", this.fletching);
+        tag.putString("shaft", this.shaft);
+        tag.putString("point", this.point);
         ItemStack stack = new ItemStack(ModItems.DYNAMIC_ARROW.get());
         stack.setTag(tag);
         return stack;
@@ -47,26 +47,5 @@ public class DynamicArrowEntity extends AbstractArrow {
     @Override
     public Packet<ClientGamePacketListener> getAddEntityPacket() {
         return NetworkHooks.getEntitySpawningPacket(this);
-    }
-
-    /*
-    @Override
-    protected void tickDespawn() {
-        if (this.inGroundTime > 60) {
-            this.level().explode(this, this.getX(), this.getY(), this.getZ(), 5.0f, false,
-                    Level.ExplosionInteraction.MOB);
-            this.discard();
-        }
-    }
-     */
-
-    @Override
-    public void setDeltaMovement(Vec3 pDeltaMovement) {
-        if (this.fletching == 1) {
-            super.setDeltaMovement(pDeltaMovement.scale(1.1));
-        }
-        else {
-            super.setDeltaMovement(pDeltaMovement);
-        }
     }
 }

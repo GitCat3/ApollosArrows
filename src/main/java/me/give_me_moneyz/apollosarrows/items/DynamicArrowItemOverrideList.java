@@ -23,9 +23,9 @@ public class DynamicArrowItemOverrideList extends ItemOverrides {
             @Nullable LivingEntity pEntity,
             int pSeed) {
 
-        int fletching = pStack.getOrCreateTag().getInt("fletching");
-        int shaft = pStack.getOrCreateTag().getInt("shaft");
-        int point = pStack.getOrCreateTag().getInt("point");
+        String fletching = pStack.getOrCreateTag().getString("fletching");
+        String shaft = pStack.getOrCreateTag().getString("shaft");
+        String point = pStack.getOrCreateTag().getString("point");
 
         return new DynamicArrowFinalizedModel(
                 pModel,

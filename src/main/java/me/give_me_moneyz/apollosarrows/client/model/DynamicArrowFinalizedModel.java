@@ -43,9 +43,9 @@ public class DynamicArrowFinalizedModel implements BakedModel {
 
     public DynamicArrowFinalizedModel(
             BakedModel parentModel,
-            int fletching,
-            int shaft,
-            int point) {
+            String fletching,
+            String shaft,
+            String point) {
 
         this.parentModel = parentModel;
         this.delegate = bakeArrowModel(fletching, shaft, point);
@@ -61,9 +61,9 @@ public class DynamicArrowFinalizedModel implements BakedModel {
     }
 
     private BakedModel bakeArrowModel(
-            int fletching,
-            int shaft,
-            int point) {
+            String fletching,
+            String shaft,
+            String point) {
 
         TextureAtlas atlas = Minecraft.getInstance()
                 .getModelManager()
@@ -190,9 +190,12 @@ public class DynamicArrowFinalizedModel implements BakedModel {
         builder.addCulledFace(face, quad);
     }
 
-    private ResourceLocation getTexture(String type, int id) {
+    private ResourceLocation getTexture(String type, String id) {
+
+        var idModId = id.split(":")[0];
+
         return new ResourceLocation(
-                ApollosArrows.MODID,
+                idModId,
                 "item/" + type + "/" + id
         );
     }
