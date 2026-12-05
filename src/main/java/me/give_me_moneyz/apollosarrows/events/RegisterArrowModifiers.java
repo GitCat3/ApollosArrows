@@ -12,7 +12,7 @@ public class RegisterArrowModifiers {
     @SubscribeEvent
     public static void registerArrowModifiers(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
-            ArrowModifierRegistry.register(new PrismarinePointModifier(), ApollosArrows.MODID, "prismarine");
+            ArrowModifierRegistry.register(PrismarinePointModifier::new, ApollosArrows.MODID, "prismarine");
         });
     }
 }

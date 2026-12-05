@@ -18,6 +18,7 @@ public class DynamicArrowItem extends ArrowItem {
         String fletching = ammoStack.getOrCreateTag().getString("fletching");
         String shaft = ammoStack.getOrCreateTag().getString("shaft");
         String point = ammoStack.getOrCreateTag().getString("point");
-        return new DynamicArrowEntity(ModEntityType.DYNAMIC_ARROW.get(), shooter, world, fletching, shaft, point);
+        String effect = ammoStack.getOrCreateTag().getString("effect");
+        return new DynamicArrowEntity(ModEntityType.DYNAMIC_ARROW.get(), shooter, world, fletching, shaft, point, effect);
     }
 }
