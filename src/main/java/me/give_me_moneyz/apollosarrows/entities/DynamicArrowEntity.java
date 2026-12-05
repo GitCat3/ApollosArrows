@@ -16,12 +16,13 @@ import net.minecraftforge.network.NetworkHooks;
 
 public class DynamicArrowEntity extends AbstractArrow {
 
-    String fletching;
-    String shaft;
-    String point;
-    IArrowModifier fletchingmod = null;
-    IArrowModifier shaftmod = null;
-    IArrowModifier pointmod = null;
+    String fletching = "";
+    String shaft = "";
+    String point = "";
+    IArrowModifier fletchingmod = IArrowModifier.NOOP;
+    IArrowModifier shaftmod = IArrowModifier.NOOP;
+    IArrowModifier pointmod = IArrowModifier.NOOP;
+    boolean modifiersApplied = false;
 
     public DynamicArrowEntity(EntityType<DynamicArrowEntity> entityType, Level world) {
         super(entityType, world);
@@ -36,9 +37,9 @@ public class DynamicArrowEntity extends AbstractArrow {
         this.fletching = fletching;
         this.shaft = shaft;
         this.point = point;
-        this.fletchingmod = ArrowModifierRegistry.from(fletching);
-        this.shaftmod = ArrowModifierRegistry.from(shaft);
-        this.pointmod = ArrowModifierRegistry.from(point);
+        this.fletchingmod = ArrowModifierRegistry.from(this.fletching);
+        this.shaftmod = ArrowModifierRegistry.from(this.shaft);
+        this.pointmod = ArrowModifierRegistry.from(this.point);
     }
 
     @Override
@@ -57,33 +58,64 @@ public class DynamicArrowEntity extends AbstractArrow {
         return NetworkHooks.getEntitySpawningPacket(this);
     }
 
-    @Override
-    public void setDeltaMovement(Vec3 pDeltaMovement) {
-        super.setDeltaMovement(pDeltaMovement);
+    private Vec3 applyDeltaMovement(Vec3 v) {
+        v = this.fletchingmod.modifyDeltaMovement(v);
+        v = this.shaftmod.modifyDeltaMovement(v);
+        v = this.pointmod.modifyDeltaMovement(v);
+        return v;
     }
 
-    @Override
-    public void setBaseDamage(double pBaseDamage) {
-        super.setBaseDamage(pBaseDamage);
+    private double applyBaseDamage(double d) {
+        d = this.fletchingmod.modifyBaseDamage(d);
+        d = this.shaftmod.modifyBaseDamage(d);
+        d = this.pointmod.modifyBaseDamage(d);
+        return d;
     }
 
-    @Override
-    public void setKnockback(int pKnockback) {
-        super.setKnockback(pKnockback);
+    private int applyKnockback(int k) {
+        k = this.fletchingmod.modifyKnockback(k);
+        k = this.shaftmod.modifyKnockback(k);
+        k = this.pointmod.modifyKnockback(k);
+        return k;
     }
 
-    @Override
-    public void setNoGravity(boolean pNoGravity) {
-        super.setNoGravity(pNoGravity);
+    private boolean applyNoGravity(boolean v) {
+        return this.fletchingmod.setNoGravity(v)
+                || this.shaftmod.setNoGravity(v)
+                || this.pointmod.setNoGravity(v);
     }
 
     @Override
     public void tick() {
+        if (!this.modifiersApplied && !level().isClientSide) {
+            this.modifiersApplied = true;
+            setDeltaMovement(applyDeltaMovement(getDeltaMovement()));
+            setBaseDamage(applyBaseDamage(getBaseDamage()));
+            setKnockback(applyKnockback(getKnockback()));
+            super.setNoGravity(applyNoGravity(super.isNoGravity()));
+        }
+
+        if (!isRemoved()) {
+            if (!level().isClientSide) {
+                this.fletchingmod.tick(this);
+                this.shaftmod.tick(this);
+                this.pointmod.tick(this);
+            }
+        }
         super.tick();
     }
 
     @Override
     protected void tickDespawn() {
-        super.tickDespawn();
+        boolean shouldCancel = fletchingmod.tickDespawn(this);
+        shouldCancel = shouldCancel || shaftmod.tickDespawn(this);
+        shouldCancel = shouldCancel || pointmod.tickDespawn(this);
+        if (!shouldCancel) {
+            super.tickDespawn();
+        }
+    }
+
+    public int getInGroundTime() {
+        return this.inGroundTime;
     }
 }
