@@ -1,5 +1,7 @@
 package me.give_me_moneyz.apollosarrows.entities;
 
+import me.give_me_moneyz.apollosarrows.api.ArrowModifierRegistry;
+import me.give_me_moneyz.apollosarrows.api.IArrowModifier;
 import me.give_me_moneyz.apollosarrows.registry.ModItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -9,6 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 
 public class DynamicArrowEntity extends AbstractArrow {
@@ -16,6 +19,9 @@ public class DynamicArrowEntity extends AbstractArrow {
     String fletching;
     String shaft;
     String point;
+    IArrowModifier fletchingmod = null;
+    IArrowModifier shaftmod = null;
+    IArrowModifier pointmod = null;
 
     public DynamicArrowEntity(EntityType<DynamicArrowEntity> entityType, Level world) {
         super(entityType, world);
@@ -30,6 +36,9 @@ public class DynamicArrowEntity extends AbstractArrow {
         this.fletching = fletching;
         this.shaft = shaft;
         this.point = point;
+        this.fletchingmod = ArrowModifierRegistry.from(fletching);
+        this.shaftmod = ArrowModifierRegistry.from(shaft);
+        this.pointmod = ArrowModifierRegistry.from(point);
     }
 
     @Override
@@ -46,5 +55,35 @@ public class DynamicArrowEntity extends AbstractArrow {
     @Override
     public Packet<ClientGamePacketListener> getAddEntityPacket() {
         return NetworkHooks.getEntitySpawningPacket(this);
+    }
+
+    @Override
+    public void setDeltaMovement(Vec3 pDeltaMovement) {
+        super.setDeltaMovement(pDeltaMovement);
+    }
+
+    @Override
+    public void setBaseDamage(double pBaseDamage) {
+        super.setBaseDamage(pBaseDamage);
+    }
+
+    @Override
+    public void setKnockback(int pKnockback) {
+        super.setKnockback(pKnockback);
+    }
+
+    @Override
+    public void setNoGravity(boolean pNoGravity) {
+        super.setNoGravity(pNoGravity);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+    }
+
+    @Override
+    protected void tickDespawn() {
+        super.tickDespawn();
     }
 }
