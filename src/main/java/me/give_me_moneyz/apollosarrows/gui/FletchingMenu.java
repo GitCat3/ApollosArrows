@@ -1,7 +1,10 @@
 package me.give_me_moneyz.apollosarrows.gui;
 
+import me.give_me_moneyz.apollosarrows.api.ArrowModifierRegistry;
 import me.give_me_moneyz.apollosarrows.api.ModifierTypes;
+import me.give_me_moneyz.apollosarrows.registry.ModItems;
 import me.give_me_moneyz.apollosarrows.registry.ModMenuTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -44,10 +47,35 @@ public class FletchingMenu extends AbstractContainerMenu {
         this.addSlot(new FletchingInputSlot(this.container, 3, 95, 24, ModifierTypes.EFFECT));
         this.addSlot(new FletchingResultSlot(this.result, this.container, 0, 147, 33));
         this.container.addListener((pListener) -> {
-
+            for (int i = 0;i<3;i++) {
+                if (pListener.getItem(i).isEmpty()) {
+                    this.result.setItem(0, ItemStack.EMPTY);
+                    return;
+                }
+            }
+            if (pListener.getItem(3).isEmpty()) {
+                ItemStack resultStack = new ItemStack(ModItems.DYNAMIC_ARROW.get());
+                CompoundTag tag = new CompoundTag();
+                tag.putString("fletching", ArrowModifierRegistry.getLocationFromItem(pListener.getItem(0).getItem()));
+                tag.putString("shaft", ArrowModifierRegistry.getLocationFromItem(pListener.getItem(1).getItem()));
+                tag.putString("point", ArrowModifierRegistry.getLocationFromItem(pListener.getItem(2).getItem()));
+                resultStack.setTag(tag);
+                this.result.setItem(0, resultStack);
+            }
+            else {
+                ItemStack resultStack = new ItemStack(ModItems.DYNAMIC_ARROW.get());
+                CompoundTag tag = new CompoundTag();
+                tag.putString("fletching", ArrowModifierRegistry.getLocationFromItem(pListener.getItem(0).getItem()));
+                tag.putString("shaft", ArrowModifierRegistry.getLocationFromItem(pListener.getItem(1).getItem()));
+                tag.putString("point", ArrowModifierRegistry.getLocationFromItem(pListener.getItem(2).getItem()));
+                tag.putString("effect", ArrowModifierRegistry.getLocationFromItem(pListener.getItem(3).getItem()));
+                resultStack.setTag(tag);
+                this.result.setItem(0, resultStack);
+            }
         });
     }
 
+    // this was a headache
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         if (index < 0 || index >= this.slots.size()) {

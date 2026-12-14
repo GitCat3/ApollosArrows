@@ -18,13 +18,13 @@ public class ArrowModifierRegistry {
         return f == null ? IArrowModifier.NOOP : f.get();
     }
 
-    public static Item getItemFromLocation(String location) {
-        if (location == null || location.isEmpty()) throw new RuntimeException("no location specified!");
-        Supplier<Item> item = records.get(location).item();
-        if (item == null) {
-            throw new RuntimeException("no item is registered at location " + location);
+    public static String getLocationFromItem(Item item) {
+        for (Map.Entry<String, ModifierRecord> entry : records.entrySet()) {
+            if (entry.getValue().item().get() == item) {
+                return entry.getKey();
+            }
         }
-        return item.get();
+        return null;
     }
 
     public static Map<String, ModifierRecord> getRecords() {

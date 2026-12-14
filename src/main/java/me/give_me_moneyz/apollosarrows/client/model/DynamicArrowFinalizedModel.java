@@ -195,7 +195,7 @@ public class DynamicArrowFinalizedModel implements BakedModel {
         if (id.isBlank()) {
             return ResourceLocation.fromNamespaceAndPath(
                     ApollosArrows.MODID,
-                    "item/" + type + "/basic"
+                    "item/" + type + "/basic_" + type
             );
         }
 

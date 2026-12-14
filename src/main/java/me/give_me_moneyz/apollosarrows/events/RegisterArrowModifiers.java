@@ -3,6 +3,7 @@ package me.give_me_moneyz.apollosarrows.events;
 import me.give_me_moneyz.apollosarrows.ApollosArrows;
 import me.give_me_moneyz.apollosarrows.api.ArrowModifierRegistry;
 import me.give_me_moneyz.apollosarrows.api.ModifierTypes;
+import me.give_me_moneyz.apollosarrows.modifiers.BasicArrowModifier;
 import me.give_me_moneyz.apollosarrows.modifiers.PrismarinePointModifier;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -15,6 +16,13 @@ public class RegisterArrowModifiers {
     public static void registerArrowModifiers(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             ArrowModifierRegistry.register(PrismarinePointModifier::new, ApollosArrows.MODID, "prismarine", () -> Items.PRISMARINE_SHARD,
+                    ModifierTypes.POINT);
+
+            ArrowModifierRegistry.register(BasicArrowModifier::new, ApollosArrows.MODID, "basic_fletching", () -> Items.FEATHER,
+                    ModifierTypes.FLETCHING);
+            ArrowModifierRegistry.register(BasicArrowModifier::new, ApollosArrows.MODID, "basic_shaft", () -> Items.STICK,
+                    ModifierTypes.SHAFT);
+            ArrowModifierRegistry.register(BasicArrowModifier::new, ApollosArrows.MODID, "basic_point", () -> Items.FLINT,
                     ModifierTypes.POINT);
         });
     }
