@@ -2,6 +2,7 @@ package me.give_me_moneyz.apollosarrows.api;
 
 import me.give_me_moneyz.apollosarrows.entities.DynamicArrowEntity;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
 
 public interface IArrowModifier {
     IArrowModifier NOOP = new IArrowModifier() {};
@@ -13,6 +14,9 @@ public interface IArrowModifier {
         return false;
     }
     default boolean onHitBlock(DynamicArrowEntity arrow, BlockHitResult hit) {
+        return false;
+    }
+    default boolean onHitEntity(DynamicArrowEntity arrow, EntityHitResult hit) {
         return false;
     }
 }

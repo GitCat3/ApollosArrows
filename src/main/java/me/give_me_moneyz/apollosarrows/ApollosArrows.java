@@ -3,6 +3,7 @@ package me.give_me_moneyz.apollosarrows;
 import com.mojang.logging.LogUtils;
 import me.give_me_moneyz.apollosarrows.registry.ModEntityType;
 import me.give_me_moneyz.apollosarrows.registry.ModItems;
+import me.give_me_moneyz.apollosarrows.registry.ModMenuTypes;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -23,6 +24,7 @@ public class ApollosArrows {
 
         ModItems.ITEMS.register(modEventBus);
         ModEntityType.ENTITY_TYPES.register(modEventBus);
+        ModMenuTypes.MENU_REGISTER.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in
         MinecraftForge.EVENT_BUS.register(this);

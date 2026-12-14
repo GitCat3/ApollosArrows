@@ -3,7 +3,11 @@ package me.give_me_moneyz.apollosarrows.client;
 import me.give_me_moneyz.apollosarrows.ApollosArrows;
 import me.give_me_moneyz.apollosarrows.client.model.DynamicArrowModel;
 import me.give_me_moneyz.apollosarrows.client.render.*;
+import me.give_me_moneyz.apollosarrows.client.screen.FletchingScreen;
+import me.give_me_moneyz.apollosarrows.gui.FletchingMenu;
 import me.give_me_moneyz.apollosarrows.registry.ModEntityType;
+import me.give_me_moneyz.apollosarrows.registry.ModMenuTypes;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraftforge.api.distmarker.Dist;
@@ -19,6 +23,9 @@ public class ClientSetup {
     @SubscribeEvent
     public static void doSetup(FMLClientSetupEvent event) {
         EntityRenderers.register(ModEntityType.DYNAMIC_ARROW.get(), DynamicArrowRenderer::new);
+        event.enqueueWork(() -> {
+            MenuScreens.register(ModMenuTypes.FLETCHING_MENU.get(), FletchingScreen::new);
+        });
     }
 
     @SubscribeEvent

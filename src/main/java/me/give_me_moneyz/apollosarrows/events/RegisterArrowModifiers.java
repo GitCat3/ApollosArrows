@@ -3,6 +3,7 @@ package me.give_me_moneyz.apollosarrows.events;
 import me.give_me_moneyz.apollosarrows.ApollosArrows;
 import me.give_me_moneyz.apollosarrows.api.ArrowModifierRegistry;
 import me.give_me_moneyz.apollosarrows.modifiers.PrismarinePointModifier;
+import net.minecraft.world.item.Items;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -12,7 +13,7 @@ public class RegisterArrowModifiers {
     @SubscribeEvent
     public static void registerArrowModifiers(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
-            ArrowModifierRegistry.register(PrismarinePointModifier::new, ApollosArrows.MODID, "prismarine");
+            ArrowModifierRegistry.register(PrismarinePointModifier::new, ApollosArrows.MODID, "prismarine", () -> Items.PRISMARINE);
         });
     }
 }

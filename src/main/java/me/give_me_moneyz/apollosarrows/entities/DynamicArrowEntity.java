@@ -13,6 +13,7 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraftforge.network.NetworkHooks;
 
 public class DynamicArrowEntity extends AbstractArrow {
@@ -103,6 +104,17 @@ public class DynamicArrowEntity extends AbstractArrow {
                 this.pointmod.onHitBlock(this, pResult);
         if (!shouldCancel) {
             super.onHitBlock(pResult);
+        }
+    }
+
+    @Override
+    protected void onHitEntity(EntityHitResult pResult) {
+        boolean shouldCancel = this.effectmod.onHitEntity(this, pResult) ||
+                this.fletchingmod.onHitEntity(this, pResult) ||
+                this.shaftmod.onHitEntity(this, pResult) ||
+                this.pointmod.onHitEntity(this, pResult);
+        if (!shouldCancel) {
+            super.onHitEntity(pResult);
         }
     }
 
