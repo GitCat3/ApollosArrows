@@ -50,12 +50,44 @@ public class DynamicArrowEntity extends AbstractArrow {
     }
 
     @Override
+    public void addAdditionalSaveData(CompoundTag pCompound) {
+        super.addAdditionalSaveData(pCompound);
+        pCompound.putString("fletching", this.fletching);
+        pCompound.putString("shaft", this.shaft);
+        pCompound.putString("point", this.point);
+        pCompound.putString("effect", this.effect);
+        pCompound.putBoolean("modifiersapplied", this.modifiersApplied);
+        pCompound.put("fletchingtag", this.fletchingmod.serialize());
+        pCompound.put("shafttag", this.shaftmod.serialize());
+        pCompound.put("pointtag", this.pointmod.serialize());
+        pCompound.put("effecttag", this.effectmod.serialize());
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag pCompound) {
+        super.readAdditionalSaveData(pCompound);
+        this.fletching = pCompound.getString("fletching");
+        this.shaft = pCompound.getString("shaft");
+        this.point = pCompound.getString("point");
+        this.effect = pCompound.getString("effect");
+        this.fletchingmod = ArrowModifierRegistry.from(this.fletching);
+        this.shaftmod = ArrowModifierRegistry.from(this.shaft);
+        this.pointmod = ArrowModifierRegistry.from(this.point);
+        this.effectmod = ArrowModifierRegistry.from(this.effect);
+        this.modifiersApplied = pCompound.getBoolean("modifiersapplied");
+        this.fletchingmod.deserialize(pCompound.getCompound("fletchingtag"));
+        this.shaftmod.deserialize(pCompound.getCompound("shafttag"));
+        this.pointmod.deserialize(pCompound.getCompound("pointtag"));
+        this.effectmod.deserialize(pCompound.getCompound("effecttag"));
+    }
+
+    @Override
     protected ItemStack getPickupItem() {
         CompoundTag tag = new CompoundTag();
         tag.putString("fletching", this.fletching);
         tag.putString("shaft", this.shaft);
         tag.putString("point", this.point);
-        tag.putString("effect", this.effect);
+        if (!this.effect.isEmpty()) tag.putString("effect", this.effect);
         ItemStack stack = new ItemStack(ModItems.DYNAMIC_ARROW.get());
         stack.setTag(tag);
         return stack;

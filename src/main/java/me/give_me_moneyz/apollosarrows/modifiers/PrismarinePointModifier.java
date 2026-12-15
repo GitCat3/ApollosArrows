@@ -3,6 +3,7 @@ package me.give_me_moneyz.apollosarrows.modifiers;
 import me.give_me_moneyz.apollosarrows.api.ArrowState;
 import me.give_me_moneyz.apollosarrows.api.IArrowModifier;
 import me.give_me_moneyz.apollosarrows.entities.DynamicArrowEntity;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -27,5 +28,17 @@ public class PrismarinePointModifier implements IArrowModifier {
             return true;
         }
         return false;
+    }
+
+    @Override
+    public CompoundTag serialize() {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("numbounces", this.numBounces);
+        return tag;
+    }
+
+    @Override
+    public void deserialize(CompoundTag tag) {
+        this.numBounces = tag.getInt("numbounces");
     }
 }

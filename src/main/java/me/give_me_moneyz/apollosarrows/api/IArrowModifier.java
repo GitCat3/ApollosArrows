@@ -1,6 +1,7 @@
 package me.give_me_moneyz.apollosarrows.api;
 
 import me.give_me_moneyz.apollosarrows.entities.DynamicArrowEntity;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 
@@ -19,4 +20,10 @@ public interface IArrowModifier {
     default boolean onHitEntity(DynamicArrowEntity arrow, EntityHitResult hit) {
         return false;
     }
+
+    default CompoundTag serialize() {
+        return new CompoundTag();
+    }
+
+    default void deserialize(CompoundTag tag) {}
 }
