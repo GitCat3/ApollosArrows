@@ -116,6 +116,12 @@ public class DynamicArrowEntity extends AbstractArrow implements IEntityAddition
             this.shaftmod.tick(this);
             this.pointmod.tick(this);
         }
+        else {
+            this.effectmod.clientTick(this);
+            this.fletchingmod.clientTick(this);
+            this.shaftmod.clientTick(this);
+            this.pointmod.clientTick(this);
+        }
         super.tick();
     }
 
@@ -159,6 +165,7 @@ public class DynamicArrowEntity extends AbstractArrow implements IEntityAddition
 
     private ArrowState buildState() {
         ArrowState s = new ArrowState(this);
+        this.effectmod.modify(s, this);
         this.fletchingmod.modify(s, this);
         this.shaftmod.modify(s, this);
         this.pointmod.modify(s, this);

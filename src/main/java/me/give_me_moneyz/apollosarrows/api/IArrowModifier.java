@@ -11,6 +11,8 @@ public interface IArrowModifier {
     default void modify(ArrowState state, DynamicArrowEntity arrow) {}
 
     default void tick(DynamicArrowEntity arrow) {}
+    default void clientTick(DynamicArrowEntity arrow) {}
+
     default boolean tickDespawn(DynamicArrowEntity arrow) {
         return false;
     }
