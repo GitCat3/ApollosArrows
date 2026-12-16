@@ -5,6 +5,7 @@ import me.give_me_moneyz.apollosarrows.api.ArrowState;
 import me.give_me_moneyz.apollosarrows.api.IArrowModifier;
 import me.give_me_moneyz.apollosarrows.registry.ModItems;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.world.entity.EntityType;
@@ -14,9 +15,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraftforge.entity.IEntityAdditionalSpawnData;
 import net.minecraftforge.network.NetworkHooks;
 
-public class DynamicArrowEntity extends AbstractArrow {
+public class DynamicArrowEntity extends AbstractArrow implements IEntityAdditionalSpawnData {
 
     String fletching = "";
     String shaft = "";
@@ -165,5 +167,35 @@ public class DynamicArrowEntity extends AbstractArrow {
 
     public int getInGroundTime() {
         return this.inGroundTime;
+    }
+
+    @Override
+    public void writeSpawnData(FriendlyByteBuf buffer) {
+        buffer.writeUtf(this.fletching);
+        buffer.writeUtf(this.shaft);
+        buffer.writeUtf(this.point);
+        buffer.writeUtf(this.effect);
+        buffer.writeBoolean(this.modifiersApplied);
+        buffer.writeNbt(this.fletchingmod.serialize());
+        buffer.writeNbt(this.shaftmod.serialize());
+        buffer.writeNbt(this.pointmod.serialize());
+        buffer.writeNbt(this.effectmod.serialize());
+    }
+
+    @Override
+    public void readSpawnData(FriendlyByteBuf additionalData) {
+        this.fletching = additionalData.readUtf();
+        this.shaft = additionalData.readUtf();
+        this.point = additionalData.readUtf();
+        this.effect = additionalData.readUtf();
+        this.fletchingmod = ArrowModifierRegistry.from(this.fletching);
+        this.shaftmod = ArrowModifierRegistry.from(this.shaft);
+        this.pointmod = ArrowModifierRegistry.from(this.point);
+        this.effectmod = ArrowModifierRegistry.from(this.effect);
+        this.modifiersApplied = additionalData.readBoolean();
+        this.fletchingmod.deserialize(additionalData.readNbt());
+        this.shaftmod.deserialize(additionalData.readNbt());
+        this.pointmod.deserialize(additionalData.readNbt());
+        this.effectmod.deserialize(additionalData.readNbt());
     }
 }
