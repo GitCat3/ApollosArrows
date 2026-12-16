@@ -26,12 +26,14 @@ public class DynamicArrowItemOverrideList extends ItemOverrides {
         String fletching = pStack.getOrCreateTag().getString("fletching");
         String shaft = pStack.getOrCreateTag().getString("shaft");
         String point = pStack.getOrCreateTag().getString("point");
+        String effect = pStack.getOrCreateTag().getString("effect");
 
         return new DynamicArrowFinalizedModel(
                 pModel,
                 fletching,
                 shaft,
-                point
+                point,
+                effect
         );
     }
 }

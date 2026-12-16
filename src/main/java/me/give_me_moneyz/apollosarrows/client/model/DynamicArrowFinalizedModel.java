@@ -45,10 +45,11 @@ public class DynamicArrowFinalizedModel implements BakedModel {
             BakedModel parentModel,
             String fletching,
             String shaft,
-            String point) {
+            String point,
+            String effect) {
 
         this.parentModel = parentModel;
-        this.delegate = bakeArrowModel(fletching, shaft, point);
+        this.delegate = bakeArrowModel(fletching, shaft, point, effect);
     }
 
     @Override
@@ -63,7 +64,8 @@ public class DynamicArrowFinalizedModel implements BakedModel {
     private BakedModel bakeArrowModel(
             String fletching,
             String shaft,
-            String point) {
+            String point,
+            String effect) {
 
         TextureAtlas atlas = Minecraft.getInstance()
                 .getModelManager()
@@ -72,6 +74,8 @@ public class DynamicArrowFinalizedModel implements BakedModel {
         TextureAtlasSprite fletchingSprite = atlas.getSprite(getTexture("fletching", fletching));
         TextureAtlasSprite shaftSprite     = atlas.getSprite(getTexture("shaft", shaft));
         TextureAtlasSprite pointSprite     = atlas.getSprite(getTexture("point", point));
+        TextureAtlasSprite effectSprite    = null;
+        if (!effect.isEmpty()) effectSprite = atlas.getSprite(getTexture("effect", effect));
 
         SimpleBakedModel.Builder builder = new SimpleBakedModel.Builder(
                 false,
@@ -86,6 +90,7 @@ public class DynamicArrowFinalizedModel implements BakedModel {
         addLayer(builder, fletchingSprite, Z_MIN, Z_MAX);
         addLayer(builder, shaftSprite,     Z_MIN, Z_MAX);
         addLayer(builder, pointSprite,     Z_MIN, Z_MAX);
+        if (effectSprite != null) addLayer(builder, effectSprite,    Z_MIN, Z_MAX);
 
         return builder.build();
     }

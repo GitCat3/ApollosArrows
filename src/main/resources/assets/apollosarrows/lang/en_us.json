@@ -1,4 +1,9 @@
 {
   "item.apollosarrows.dynamic_arrow": "Custom Arrow",
-  "menu.title.apollosarrows.fletchingmenu": "Fletching Table"
+  "menu.title.apollosarrows.fletchingmenu": "Fletching Table",
+  "apollosarrows:prismarine": "§3Prismarine Point",
+  "apollosarrows:slime": "§2Slime Effect",
+  "apollosarrows:basic_fletching": "§7Basic Fletching",
+  "apollosarrows:basic_shaft": "§7Basic Shaft",
+  "apollosarrows:basic_point": "§7Basic Point"
 }

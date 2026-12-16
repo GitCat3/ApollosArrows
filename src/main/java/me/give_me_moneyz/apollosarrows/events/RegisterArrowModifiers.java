@@ -5,6 +5,7 @@ import me.give_me_moneyz.apollosarrows.api.ArrowModifierRegistry;
 import me.give_me_moneyz.apollosarrows.api.ModifierTypes;
 import me.give_me_moneyz.apollosarrows.modifiers.BasicArrowModifier;
 import me.give_me_moneyz.apollosarrows.modifiers.PrismarinePointModifier;
+import me.give_me_moneyz.apollosarrows.modifiers.SlimeEffectModifier;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -17,6 +18,8 @@ public class RegisterArrowModifiers {
         event.enqueueWork(() -> {
             ArrowModifierRegistry.register(PrismarinePointModifier::new, ApollosArrows.MODID, "prismarine", () -> Items.PRISMARINE_SHARD,
                     ModifierTypes.POINT);
+            ArrowModifierRegistry.register(SlimeEffectModifier::new, ApollosArrows.MODID, "slime", () -> Items.SLIME_BALL,
+                    ModifierTypes.EFFECT);
 
             ArrowModifierRegistry.register(BasicArrowModifier::new, ApollosArrows.MODID, "basic_fletching", () -> Items.FEATHER,
                     ModifierTypes.FLETCHING);
