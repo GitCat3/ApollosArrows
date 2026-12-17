@@ -24,6 +24,10 @@ public class RegisterArrowModifiers {
                     ModifierTypes.POINT);
             ArrowModifierRegistry.register(BlazeShaftModifier::new, ApollosArrows.MODID, "blaze", () -> Items.BLAZE_ROD,
                     ModifierTypes.SHAFT);
+            ArrowModifierRegistry.register(PhantomFletchingModifier::new, ApollosArrows.MODID, "phantom", () -> Items.PHANTOM_MEMBRANE,
+                    ModifierTypes.FLETCHING);
+            ArrowModifierRegistry.register(EndRodShaftModifier::new, ApollosArrows.MODID, "end_rod", () -> Items.END_ROD,
+                    ModifierTypes.SHAFT);
 
             ArrowModifierRegistry.register(BasicArrowModifier::new, ApollosArrows.MODID, "basic_fletching", () -> Items.FEATHER,
                     ModifierTypes.FLETCHING);
