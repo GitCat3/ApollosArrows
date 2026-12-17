@@ -111,26 +111,26 @@ public class DynamicArrowEntity extends AbstractArrow implements IEntityAddition
                 setKnockback(this.state.knockback);
                 super.setNoGravity(this.state.noGravity);
             }
-            this.effectmod.tick(this);
             this.fletchingmod.tick(this);
             this.shaftmod.tick(this);
             this.pointmod.tick(this);
+            this.effectmod.tick(this);
         }
         else {
-            this.effectmod.clientTick(this);
             this.fletchingmod.clientTick(this);
             this.shaftmod.clientTick(this);
             this.pointmod.clientTick(this);
+            this.effectmod.clientTick(this);
         }
         super.tick();
     }
 
     @Override
     protected void tickDespawn() {
-        boolean shouldCancel = this.effectmod.tickDespawn(this);
-        shouldCancel = shouldCancel || this.fletchingmod.tickDespawn(this);
+        boolean shouldCancel = this.fletchingmod.tickDespawn(this);
         shouldCancel = shouldCancel || this.shaftmod.tickDespawn(this);
         shouldCancel = shouldCancel || this.pointmod.tickDespawn(this);
+        shouldCancel = shouldCancel || this.effectmod.tickDespawn(this);
         if (!shouldCancel) {
             super.tickDespawn();
         }
@@ -138,10 +138,10 @@ public class DynamicArrowEntity extends AbstractArrow implements IEntityAddition
 
     @Override
     protected void onHitBlock(BlockHitResult pResult) {
-        boolean shouldCancel = this.effectmod.onHitBlock(this, pResult) ||
-                this.fletchingmod.onHitBlock(this, pResult) ||
+        boolean shouldCancel = this.fletchingmod.onHitBlock(this, pResult) ||
                 this.shaftmod.onHitBlock(this, pResult) ||
-                this.pointmod.onHitBlock(this, pResult);
+                this.pointmod.onHitBlock(this, pResult) ||
+                this.effectmod.onHitBlock(this, pResult);
         if (!shouldCancel) {
             super.onHitBlock(pResult);
         }
@@ -149,10 +149,10 @@ public class DynamicArrowEntity extends AbstractArrow implements IEntityAddition
 
     @Override
     protected void onHitEntity(EntityHitResult pResult) {
-        boolean shouldCancel = this.effectmod.onHitEntity(this, pResult) ||
-                this.fletchingmod.onHitEntity(this, pResult) ||
+        boolean shouldCancel = this.fletchingmod.onHitEntity(this, pResult) ||
                 this.shaftmod.onHitEntity(this, pResult) ||
-                this.pointmod.onHitEntity(this, pResult);
+                this.pointmod.onHitEntity(this, pResult) ||
+                this.effectmod.onHitEntity(this, pResult);
         if (!shouldCancel) {
             super.onHitEntity(pResult);
         }
@@ -165,10 +165,10 @@ public class DynamicArrowEntity extends AbstractArrow implements IEntityAddition
 
     private ArrowState buildState() {
         ArrowState s = new ArrowState(this);
-        this.effectmod.modify(s, this);
         this.fletchingmod.modify(s, this);
         this.shaftmod.modify(s, this);
         this.pointmod.modify(s, this);
+        this.effectmod.modify(s, this);
         return s;
     }
 

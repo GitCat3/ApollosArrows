@@ -3,10 +3,7 @@ package me.give_me_moneyz.apollosarrows.events;
 import me.give_me_moneyz.apollosarrows.ApollosArrows;
 import me.give_me_moneyz.apollosarrows.api.ArrowModifierRegistry;
 import me.give_me_moneyz.apollosarrows.api.ModifierTypes;
-import me.give_me_moneyz.apollosarrows.modifiers.BasicArrowModifier;
-import me.give_me_moneyz.apollosarrows.modifiers.CarrotPointModifier;
-import me.give_me_moneyz.apollosarrows.modifiers.PrismarinePointModifier;
-import me.give_me_moneyz.apollosarrows.modifiers.SlimeEffectModifier;
+import me.give_me_moneyz.apollosarrows.modifiers.*;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -22,6 +19,8 @@ public class RegisterArrowModifiers {
             ArrowModifierRegistry.register(SlimeEffectModifier::new, ApollosArrows.MODID, "slime", () -> Items.SLIME_BALL,
                     ModifierTypes.EFFECT);
             ArrowModifierRegistry.register(CarrotPointModifier::new, ApollosArrows.MODID, "carrot", () -> Items.CARROT,
+                    ModifierTypes.POINT);
+            ArrowModifierRegistry.register(AmethystPointModifier::new, ApollosArrows.MODID, "amethyst", () -> Items.AMETHYST_SHARD,
                     ModifierTypes.POINT);
 
             ArrowModifierRegistry.register(BasicArrowModifier::new, ApollosArrows.MODID, "basic_fletching", () -> Items.FEATHER,
