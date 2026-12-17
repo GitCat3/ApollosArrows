@@ -1,0 +1,13 @@
+site_name: Apollo's Arrows
+site_url: https://gitcat3.is-a.dev/apollosarrows
+site_author: GitCat3
+site_description: a short description of your website
+
+nav:
+  - About: index.md
+  - Getting Started: getting_started.md
+  - Arrows: arrows.md
+  - Developers: dev.md
+
+theme:
+  variant: classic
