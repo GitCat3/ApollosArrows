@@ -15,6 +15,10 @@ This point, when it hits the ground or any entity, will cause every enemy around
 This point instantly kills any rabbit it hits! Super useful for real...
 ### Prismarine Point
 This point causes your arrow to ignore the drag that usually comes from shooting in water
+### Explosive Point
+This point causes the arrow to explode when it hits the ground. This point requires a fire charge not TNT
+### Ender Point
+This point teleports the shooter to wherever it lands
 
 ## Effects
 ### Slime Effect
