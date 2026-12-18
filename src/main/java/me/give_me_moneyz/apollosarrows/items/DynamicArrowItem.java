@@ -37,7 +37,7 @@ public class DynamicArrowItem extends ArrowItem {
             pTooltipComponents.add(Component.translatable(tag.getString("fletching")));
             pTooltipComponents.add(Component.translatable(tag.getString("shaft")));
             pTooltipComponents.add(Component.translatable(tag.getString("point")));
-            pTooltipComponents.add(Component.translatable(tag.getString("effect")));
+            if (tag.contains("effect")) pTooltipComponents.add(Component.translatable(tag.getString("effect")));
         }
         else {
             pTooltipComponents.add(Component.literal("§7Hold Shift to See Modifiers"));
