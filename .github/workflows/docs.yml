@@ -1,6 +1,11 @@
 name: Documentation
 on:
-  workflow_dispatch
+  push:
+    branches:
+      - main
+      - 1.20.1-major-features-rewrite
+    paths:
+      - docs/**
 permissions:
   contents: read
   pages: write
