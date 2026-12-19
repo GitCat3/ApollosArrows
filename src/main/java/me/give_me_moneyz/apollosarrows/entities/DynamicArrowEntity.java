@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraftforge.entity.IEntityAdditionalSpawnData;
 import net.minecraftforge.network.NetworkHooks;
 
@@ -128,9 +129,9 @@ public class DynamicArrowEntity extends AbstractArrow implements IEntityAddition
     @Override
     protected void tickDespawn() {
         boolean shouldCancel = this.fletchingmod.tickDespawn(this);
-        shouldCancel = shouldCancel || this.shaftmod.tickDespawn(this);
-        shouldCancel = shouldCancel || this.pointmod.tickDespawn(this);
-        shouldCancel = shouldCancel || this.effectmod.tickDespawn(this);
+        shouldCancel |= this.shaftmod.tickDespawn(this);
+        shouldCancel |= this.pointmod.tickDespawn(this);
+        shouldCancel |= this.effectmod.tickDespawn(this);
         if (!shouldCancel) {
             super.tickDespawn();
         }
@@ -138,10 +139,10 @@ public class DynamicArrowEntity extends AbstractArrow implements IEntityAddition
 
     @Override
     protected void onHitBlock(BlockHitResult pResult) {
-        boolean shouldCancel = this.fletchingmod.onHitBlock(this, pResult) ||
-                this.shaftmod.onHitBlock(this, pResult) ||
-                this.pointmod.onHitBlock(this, pResult) ||
-                this.effectmod.onHitBlock(this, pResult);
+        boolean shouldCancel = this.fletchingmod.onHitBlock(this, pResult);
+        shouldCancel |= this.shaftmod.onHitBlock(this, pResult);
+        shouldCancel |= this.pointmod.onHitBlock(this, pResult);
+        shouldCancel |= this.effectmod.onHitBlock(this, pResult);
         if (!shouldCancel) {
             super.onHitBlock(pResult);
         }
@@ -149,18 +150,42 @@ public class DynamicArrowEntity extends AbstractArrow implements IEntityAddition
 
     @Override
     protected void onHitEntity(EntityHitResult pResult) {
-        boolean shouldCancel = this.fletchingmod.onHitEntity(this, pResult) ||
-                this.shaftmod.onHitEntity(this, pResult) ||
-                this.pointmod.onHitEntity(this, pResult) ||
-                this.effectmod.onHitEntity(this, pResult);
+        boolean shouldCancel = this.fletchingmod.onHitEntity(this, pResult);
+        shouldCancel |= this.shaftmod.onHitEntity(this, pResult);
+        shouldCancel |= this.pointmod.onHitEntity(this, pResult);
+        shouldCancel |= this.effectmod.onHitEntity(this, pResult);
         if (!shouldCancel) {
             super.onHitEntity(pResult);
         }
     }
 
     @Override
+    protected void onHit(HitResult pResult) {
+        boolean shouldCancel = this.fletchingmod.onHit(this, pResult);
+        shouldCancel |= this.shaftmod.onHit(this, pResult);
+        shouldCancel |= this.pointmod.onHit(this, pResult);
+        shouldCancel |= this.effectmod.onHit(this, pResult);
+        if (!shouldCancel) {
+            super.onHit(pResult);
+        }
+    }
+
+    @Override
     public boolean isInWater() {
         return (this.state == null || !this.state.ignoreWater) && super.isInWater();
+    }
+
+    public IArrowModifier getFletchingMod() {
+        return this.fletchingmod;
+    }
+    public IArrowModifier getShaftMod() {
+        return this.shaftmod;
+    }
+    public IArrowModifier getPointMod() {
+        return this.pointmod;
+    }
+    public IArrowModifier getEffectMod() {
+        return this.effectmod;
     }
 
     private ArrowState buildState() {

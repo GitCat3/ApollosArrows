@@ -4,12 +4,13 @@ import me.give_me_moneyz.apollosarrows.entities.DynamicArrowEntity;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 
 public interface IArrowModifier {
     IArrowModifier NOOP = new IArrowModifier() {};
 
     /*
-    This funcetion modifies certain arrow properties, such as being affected by water or gravity
+    This function modifies certain arrow properties, such as being affected by water or gravity
     */
     default void modify(ArrowState state, DynamicArrowEntity arrow) {}
 
@@ -42,6 +43,13 @@ public interface IArrowModifier {
     This function runs when the arrow hits an entity, return true to cancel the super.onHitEntity call
     */
     default boolean onHitEntity(DynamicArrowEntity arrow, EntityHitResult hit) {
+        return false;
+    }
+
+    /*
+    this function runs when the arrow hits either a block or an entity, return true to cancel the super.onHit call
+     */
+    default boolean onHit(DynamicArrowEntity arrow, HitResult hit) {
         return false;
     }
 

@@ -3,13 +3,13 @@ package me.give_me_moneyz.apollosarrows.modifiers;
 import me.give_me_moneyz.apollosarrows.api.IArrowModifier;
 import me.give_me_moneyz.apollosarrows.entities.DynamicArrowEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 
 public class ExplosivePointModifier implements IArrowModifier {
     @Override
-    public boolean onHitBlock(DynamicArrowEntity arrow, BlockHitResult hit) {
-        var pos = hit.getBlockPos();
-        arrow.level().explode(arrow, pos.getX(), pos.getY(), pos.getZ(), 5, Level.ExplosionInteraction.MOB);
+    public boolean onHit(DynamicArrowEntity arrow, HitResult hit) {
+        var pos = hit.getLocation();
+        arrow.level().explode(arrow, pos.x, pos.y, pos.z, 3, Level.ExplosionInteraction.MOB);
         return false;
     }
 
