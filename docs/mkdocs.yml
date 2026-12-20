@@ -1,13 +1,14 @@
 site_name: Apollo's Arrows
-site_url: https://gitcat3.is-a.dev/apollosarrows
+site_url: https://gitcat3.is-a.dev/ApollosArrows
 site_author: GitCat3
-site_description: a short description of your website
+site_description: The documentation for my mod, Apollo's Arrows!
 
 nav:
   - About: index.md
   - Getting Started: getting_started.md
   - Arrows: arrows.md
   - Developers: dev.md
+  - Developer Reference: dev_reference.md
 
 theme:
   variant: classic

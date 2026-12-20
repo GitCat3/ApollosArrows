@@ -188,6 +188,16 @@ public class DynamicArrowEntity extends AbstractArrow implements IEntityAddition
         return this.effectmod;
     }
 
+    public String getFletching() {
+        return this.fletching;
+    }
+    public String getShaft() {
+        return this.shaft;
+    }
+    public String getPoint() {
+        return this.point;
+    }
+
     private ArrowState buildState() {
         ArrowState s = new ArrowState(this);
         this.fletchingmod.modify(s, this);
@@ -199,6 +209,10 @@ public class DynamicArrowEntity extends AbstractArrow implements IEntityAddition
 
     public int getInGroundTime() {
         return this.inGroundTime;
+    }
+
+    public boolean getInGround() {
+        return this.inGround;
     }
 
     @Override

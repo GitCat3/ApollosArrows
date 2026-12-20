@@ -34,12 +34,19 @@ In order for the modifier to show up when the user holds shift on the arrow, it 
 ```
 The generic format is modid:modifierid.
 
-## blaze.png
+## blaze.png (item)
 In order to add a texture for the modifier, you simply need to add it to `assets/{MODID}/item/{Modifier Type}/{Modifier Name}.png`, with a 16x16 texture that contains only the part of the arrow that should be modified, like this:
 
-<img src="blaze.png" alt="blaze shaft texture" style="width:200px;image-rendering: crisp-edges;"/>
+<img src="blaze_item.png" alt="blaze shaft item texture" style="width:200px;image-rendering: pixelated;"/>
 
 Notice how the texture contains space for the entire arrow but actually contains only the shaft, this is how all textures should be.
+
+## blaze.png (entity)
+In order to add a texture for the arrow entity, you simply need to add it to `assets/{MODID}/entity/{Modifier Type}/{Modifier Name}.png`, with a 32x32 texture that contains only the part of the arrow that should be modified, like this:
+
+<img src="blaze_entity.png" alt="blaze shaft entity texture" style="width:200px;image-rendering: pixelated;"/>
+
+Notice how the texture contains space for the entire arrow but actually contains only the shaft (yes that one dot is also part of the shaft, Minecraft rendering code is weird), this is how your textures should be.
 
 ## registerArrowModifiers
 To tie together all the other files mentioned above, you simply need to register your modifier in the `FMLCommonSetupEvent`, like so:

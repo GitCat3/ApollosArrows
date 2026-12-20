@@ -19,7 +19,11 @@ This point causes your arrow to ignore the drag that usually comes from shooting
 This point causes the arrow to explode when it hits the ground. This point requires a fire charge not TNT
 ### Ender Point
 This point teleports the shooter to wherever it lands
+### Ender Eye Point
+This point locks onto the closest entity that isn't the shooter and homes in on it
 
 ## Effects
 ### Slime Effect
 This effect causes your arrow to bounce 3 times! This can be chained with other modifiers for some interesting effects.
+### Chorus Fruit Effect
+This effect causes the arrow to teleport whatever entity it hits randomly, just like chorus fruit does with the player

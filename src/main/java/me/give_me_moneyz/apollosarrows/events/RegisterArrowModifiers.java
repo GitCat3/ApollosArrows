@@ -32,6 +32,10 @@ public class RegisterArrowModifiers {
                     ModifierTypes.POINT);
             ArrowModifierRegistry.register(EnderPointModifier::new, ApollosArrows.MODID, "ender", () -> Items.ENDER_PEARL,
                     ModifierTypes.POINT);
+            ArrowModifierRegistry.register(EnderEyePointModifier::new, ApollosArrows.MODID, "ender_eye", () -> Items.ENDER_EYE,
+                    ModifierTypes.POINT);
+            ArrowModifierRegistry.register(ChorusFruitEffectModifier::new, ApollosArrows.MODID, "chorus_fruit", () -> Items.CHORUS_FRUIT,
+                    ModifierTypes.EFFECT);
 
             ArrowModifierRegistry.register(BasicArrowModifier::new, ApollosArrows.MODID, "basic_fletching", () -> Items.FEATHER,
                     ModifierTypes.FLETCHING);
