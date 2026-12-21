@@ -1,0 +1,15 @@
+{
+  "name": "Flint",
+  "icon": "minecraft:flint",
+  "category": "apollosarrows:points",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This point doesn't add anything special, it's just your regular point."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:flint"
+    }
+  ]
+}

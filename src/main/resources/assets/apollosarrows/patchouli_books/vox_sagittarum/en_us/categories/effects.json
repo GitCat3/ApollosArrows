@@ -1,0 +1,7 @@
+{
+  "name": "Effects",
+  "description": "This category contains every point modifier",
+  "icon": "minecraft:slime_ball",
+  "sortnum": 3,
+  "parent": "apollosarrows:arrow_modifiers"
+}

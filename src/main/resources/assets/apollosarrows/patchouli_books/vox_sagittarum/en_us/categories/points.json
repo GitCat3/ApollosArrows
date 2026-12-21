@@ -1,0 +1,7 @@
+{
+  "name": "Points",
+  "description": "This category contains every point modifier",
+  "icon": "minecraft:flint",
+  "sortnum": 2,
+  "parent": "apollosarrows:arrow_modifiers"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Amethyst",
+  "icon": "minecraft:amethyst_shard",
+  "category": "apollosarrows:points",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This point, when it impacts the ground or a mob, shatters and hurts all nearby mobs!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:amethyst_shard"
+    }
+  ]
+}

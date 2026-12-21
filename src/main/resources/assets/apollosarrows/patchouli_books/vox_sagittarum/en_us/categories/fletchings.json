@@ -1,0 +1,7 @@
+{
+  "name": "Fletchings",
+  "description": "This category contains every fletching modifier",
+  "icon": "minecraft:feather",
+  "sortnum": 0,
+  "parent": "apollosarrows:arrow_modifiers"
+}

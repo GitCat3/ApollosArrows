@@ -1,0 +1,15 @@
+{
+  "name": "Stick",
+  "icon": "minecraft:stick",
+  "category": "apollosarrows:shafts",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This shaft doesn't add anything special, it's just your regular shaft."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:stick"
+    }
+  ]
+}

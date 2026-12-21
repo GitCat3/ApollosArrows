@@ -1,0 +1,19 @@
+{
+  "name": "Fletching Table",
+  "icon": "minecraft:fletching_table",
+  "category": "apollosarrows:getting_started",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "In order to get started with this mod, all you need to do is find or craft a Fletching Table, and right click it to see the brand new GUI that has been added!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": {
+        "item": "minecraft:fletching_table"
+      },
+      "text": "This if the foundation of this mod!"
+    }
+  ],
+  "sortnum": 0
+}

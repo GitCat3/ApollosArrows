@@ -1,0 +1,7 @@
+{
+  "name": "Shafts",
+  "description": "This category contains every shaft modifier",
+  "icon": "minecraft:stick",
+  "sortnum": 1,
+  "parent": "apollosarrows:arrow_modifiers"
+}

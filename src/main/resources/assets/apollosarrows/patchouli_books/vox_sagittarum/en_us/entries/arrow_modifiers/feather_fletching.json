@@ -1,0 +1,15 @@
+{
+  "name": "Feather",
+  "icon": "minecraft:feather",
+  "category": "apollosarrows:fletchings",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This fletching doesn't add anything special, it's just your regular fletching."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:feather"
+    }
+  ]
+}
