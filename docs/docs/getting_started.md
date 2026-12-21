@@ -1,4 +1,4 @@
-To get started with this mod, first find yourself a Fletching Table. Once you have one, simply right click it to open the menu:
+To get started with this mod, first craft a book with an arrow to obtain the Vox Sagittarum, the in-gane guidebook. Next, find yourself a Fletching Table. Once you have one, simply right click it to open the menu:
 
 ![Fletching Table Menu](fletching.png)
 
