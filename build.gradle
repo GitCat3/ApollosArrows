@@ -156,6 +156,16 @@ dependencies {
 
     compileOnly fg.deobf("vazkii.patchouli:Patchouli:1.20.1-85-FORGE:api")
     runtimeOnly fg.deobf("vazkii.patchouli:Patchouli:1.20.1-85-FORGE")
+
+    // Compile against the JEI API without adding it as a runtime dependency.
+    compileOnly(fg.deobf("mezz.jei:jei-${mc_version}-forge-api:${jei_version}"))
+    compileOnly(fg.deobf("mezz.jei:jei-${mc_version}-common-api:${jei_version}"))
+
+    // Load the full JEI mod for development testing on Forge.
+    runtimeOnly(fg.deobf("mezz.jei:jei-${mc_version}-forge:${jei_version}"))
+
+    // Load MezzConfig alongside JEI so JEI can start.
+    runtimeOnly(fg.deobf("net.mezzdev.config:mezz_config-${mc_version}-forge:${mezz_config_version}"))
 }
 
 // Example for how to get properties into the manifest for reading at runtime.
@@ -177,4 +187,12 @@ jar.finalizedBy('reobfJar')
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+configurations {
+    localRuntime {
+        canBeConsumed = false
+        canBeResolved = false
+    }
+    runtimeClasspath.extendsFrom localRuntime
 }

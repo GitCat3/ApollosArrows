@@ -1,0 +1,9 @@
+{
+  "name": "On The Creation of Arrows",
+  "landing_text": "Welcome to the in-game documentation for Apollo's Arrows! Here you will find how to get started with the mod, as well as how to craft all the different arrows",
+  "version": 1,
+  "creative_tab": "minecraft:tools_and_utilities",
+  "use_resource_pack": true,
+  "show_progress": false,
+  "model": "patchouli:book_blue"
+}
