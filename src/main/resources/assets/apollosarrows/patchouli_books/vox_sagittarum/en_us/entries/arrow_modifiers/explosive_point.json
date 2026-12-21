@@ -1,0 +1,15 @@
+{
+  "name": "Explosive Point",
+  "icon": "minecraft:fire_charge",
+  "category": "apollosarrows:points",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This point explodes on impact with any block or mob!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:fire_charge"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Slime Effect",
+  "icon": "minecraft:slime_ball",
+  "category": "apollosarrows:effects",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This effect causes the arrow it is applied to to bounce 3 times upon hitting any block! This has some fun synergies when mixed with points such as the explosive point, have fun with it!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:slime_ball"
+    }
+  ]
+}

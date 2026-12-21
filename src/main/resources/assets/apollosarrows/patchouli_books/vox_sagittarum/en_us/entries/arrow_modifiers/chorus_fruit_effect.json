@@ -1,0 +1,15 @@
+{
+  "name": "Chorus Fruit Effect",
+  "icon": "minecraft:chorus_fruit",
+  "category": "apollosarrows:effects",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "When an arrow with this effect hits a mob it causes that mob to be teleported randomly, as if they had eaten a chorus fruit."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:chorus_fruit"
+    }
+  ]
+}

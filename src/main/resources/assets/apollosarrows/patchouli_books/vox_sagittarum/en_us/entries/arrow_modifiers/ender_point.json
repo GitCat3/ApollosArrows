@@ -1,0 +1,15 @@
+{
+  "name": "Ender Point",
+  "icon": "minecraft:ender_pearl",
+  "category": "apollosarrows:points",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This point teleports the shooter to whichever block it lands on."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:ender_pearl"
+    }
+  ]
+}

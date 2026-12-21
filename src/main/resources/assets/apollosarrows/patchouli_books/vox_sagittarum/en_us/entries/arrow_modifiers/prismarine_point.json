@@ -1,0 +1,15 @@
+{
+  "name": "Prismarine Point",
+  "icon": "minecraft:prismarine_shard",
+  "category": "apollosarrows:points",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This point causes the arrow to be unaffected by the drag due to water."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:prismarine_shard"
+    }
+  ]
+}

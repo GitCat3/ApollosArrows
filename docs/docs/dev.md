@@ -48,6 +48,27 @@ In order to add a texture for the arrow entity, you simply need to add it to `as
 
 Notice how the texture contains space for the entire arrow but actually contains only the shaft (yes that one dot is also part of the shaft, Minecraft rendering code is weird), this is how your textures should be.
 
+## Patchouli data
+Apollo's arrows uses Patchouli for in-game documentation, and when you register a new arrow modifier you should also add your modifier to the book. In order to do so, simply create a new entry for your modifier at `assets/apollosarrows/patchouli_books/vox_sagittarum/en_us/entries/arrow_modifiers/{YOUR ENTRY}.json`. VERY IMPORTANTLY, use the **exact** path provided here, replacing only the part in curly braces. You should not switch out `apollosarrows` for your own mod id, as you are registering to my pre-created book, not your own. In terms of content, the standard for my modifiers is one page describing what the modifier does and another page showcasing the ingredient item, like so:
+```json
+{
+  "name": "Blaze Shaft",
+  "icon": "minecraft:blaze_rod",
+  "category": "apollosarrows:shafts",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This shaft, when it impacts the ground or a mob, lights the surrounding area on fire!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:blaze_rod"
+    }
+  ]
+}
+```
+Again, this is the example for the blaze shaft, so I am using the blaze rod as both the entry icon and the spotlight item.
+
 ## registerArrowModifiers
 To tie together all the other files mentioned above, you simply need to register your modifier in the `FMLCommonSetupEvent`, like so:
 ```java

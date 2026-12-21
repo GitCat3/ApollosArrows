@@ -1,0 +1,15 @@
+{
+  "name": "Blaze Shaft",
+  "icon": "minecraft:blaze_rod",
+  "category": "apollosarrows:shafts",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This shaft, when it impacts the ground or a mob, lights the surrounding area on fire!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:blaze_rod"
+    }
+  ]
+}

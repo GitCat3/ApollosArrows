@@ -6,6 +6,13 @@
     {
       "type": "patchouli:text",
       "text": "Every arrow crafted in the Fletching Table has at minimum a fletching, a shaft, and a point. These could be a variety of materials, which you can find in the Arrow Modifiers section of this guidebook. Additionally, while not needed, you can add an effect in the remaining ingredients slot to have an extra effect on your arrow!"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "apollosarrows:textures/gui/entries/example_fletching.png"
+      ],
+      "text": "Here's an example of a fletching recipe"
     }
   ],
   "sortnum": 1

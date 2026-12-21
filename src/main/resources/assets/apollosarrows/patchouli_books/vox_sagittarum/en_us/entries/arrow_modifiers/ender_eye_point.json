@@ -1,0 +1,15 @@
+{
+  "name": "Ender Eye Point",
+  "icon": "minecraft:ender_eye",
+  "category": "apollosarrows:points",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This point homes in on the nearest mob that is not the shooter. Do note that this includes pets and neutral mobs, so be careful where you shoot this thing!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:ender_eye"
+    }
+  ]
+}

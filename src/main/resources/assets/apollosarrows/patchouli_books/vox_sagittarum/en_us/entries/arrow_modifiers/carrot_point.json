@@ -1,0 +1,15 @@
+{
+  "name": "Carrot Point",
+  "icon": "minecraft:carrot",
+  "category": "apollosarrows:points",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This point immediately kills any rabbit it touches! The most overpowered weapon to ever grace the Overworld."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:carrot"
+    }
+  ]
+}

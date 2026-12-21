@@ -1,0 +1,15 @@
+{
+  "name": "End Rod Shaft",
+  "icon": "minecraft:end_rod",
+  "category": "apollosarrows:shafts",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This shaft causes your arrow to shrug off the effects of gravity!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:end_rod"
+    }
+  ]
+}

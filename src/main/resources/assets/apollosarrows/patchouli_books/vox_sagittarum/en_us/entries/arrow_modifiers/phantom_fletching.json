@@ -1,0 +1,15 @@
+{
+  "name": "Phantom Fletching",
+  "icon": "minecraft:phantom_membrane",
+  "category": "apollosarrows:fletchings",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This fletching causes the arrow to launch with 1.5x its normal speed."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:phantom_membrane"
+    }
+  ]
+}
