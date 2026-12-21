@@ -64,3 +64,15 @@ mandatory = true
 versionRange = "[1.20.1]"
 ordering = "NONE"
 side = "BOTH"
+[[dependencies.apollosarrows]]
+modId = "patchouli"
+mandatory = true
+versionRange = "[1.20.1-85-FORGE]"
+ordering = "NONE"
+side = "BOTH"
+[[dependencies.apollosarrows]]
+modId = "jei"
+mandatory = false
+versionRange = "[15.75.0.244]"
+ordering = "AFTER"
+side = "BOTH"
